@@ -14,16 +14,29 @@ EXCUSE = (
     "taken them all: step one was not joining."
 )
 
+MAX_CHARS = 200
 
-def check_gate(text):
-    """Return True only if the text satisfies the competition gate."""
+
+def validate(text):
+    """Run every gate check on the entry text; True only if all pass."""
     if not isinstance(text, str):
         return False
-    if len(text) < 1 or len(text) > 200:
+    if len(text) < 1:
         return False
-    if not text.strip():
+    if len(text) > MAX_CHARS:
+        return False
+    if text.strip() == "":
+        return False
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
         return False
     return True
+
+
+def check_gate(text):
+    """Gate entry point: delegate to the shared validator."""
+    return validate(text)
 
 
 def main():
